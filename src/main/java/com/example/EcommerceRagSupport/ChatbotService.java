@@ -1,5 +1,6 @@
 package com.example.EcommerceRagSupport;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,6 +9,7 @@ import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.SearchRequest;
+import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -58,6 +60,9 @@ public class ChatbotService {
 
         if (!allChunks.isEmpty()) {
             vectorStore.add(allChunks);
+            if (vectorStore instanceof SimpleVectorStore simpleVectorStore) {
+                simpleVectorStore.save(new File("vectorstore.json"));
+            }
         }
         return allChunks.size();
     }
